@@ -1,0 +1,2 @@
+class NXMCoreError(Exception):
+    pass
