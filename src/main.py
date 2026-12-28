@@ -60,6 +60,7 @@ def main(page: ft.Page):
         while True:
             try:
                 serv.update()
+                serv.ping()
             except asyncio.CancelledError:
                 raise
             except Exception:

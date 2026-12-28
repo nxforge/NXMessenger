@@ -1,4 +1,6 @@
 import socket
+import time
+import os
 
 import stun
 
@@ -46,6 +48,7 @@ class Server():
         self.port = port
         self.s = None
         self.my_addrs = [Address("127.0.0.1", port)]
+        self.last_ping = time.time()
 
         try:
             self.s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -76,6 +79,13 @@ class Server():
 
     def get_addr(self) -> list[Address]:
         return list(self.my_addrs)
+
+    def ping(self) -> None:
+        try:
+            if time.time() - self.last_ping > 15:
+                self.s.sendto(os.urandom(1), ("stun.l.google.com", 19302))
+                self.last_ping = time.time()
+        except OSError: pass
 
     def send_to(self, addr: Address, msg: Message) -> None:
         if self.SERVER_CLOSED or self.s is None:
