@@ -1,0 +1,9 @@
+{
+    "schema": 1,
+    "latest": "0.2",
+    "release": "https://github.com/nxforge/NXMessenger/releases/tag/v0.2",
+    "changes": "https://raw.githubusercontent.com/nxforge/NXMessenger/refs/heads/v0.3/CHANGES.md",
+    "downloads": {
+        "win32": "https://github.com/nxforge/NXMessenger/releases/download/v0.2/NXMessenger-v0.2-win-x64-setup.exe"
+    }
+}
