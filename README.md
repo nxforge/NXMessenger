@@ -7,7 +7,7 @@ Simple P2P messenger.
 <h2 align="center">
 
 [![License](https://img.shields.io/github/license/nxforge/nxmessenger)](https://github.com/nxforge/NXMessenger/blob/main/LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.2-blue)](https://github.com/nxforge/NXMessenger/releases)
+[![Release](https://img.shields.io/badge/release-v0.3-blue)](https://github.com/nxforge/NXMessenger/releases)
 [![Creator](https://img.shields.io/badge/creator-NXFORGE-purple)](https://github.com/nxforge)
 
 </h2>

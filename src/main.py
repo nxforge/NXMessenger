@@ -1,27 +1,22 @@
 import flet as ft
 import asyncio
 import sys
-from typing import Optional
+
+import core
+from home import home_view
+from chat import chat_view
 
 def main(page: ft.Page):
-    core = None
-    home_view = None
-    chat_view = None
     serv = None
+    view_task = None
 
     try:
-        import core
-        from home import home_view
-        from chat import chat_view
-
         core.init()
         serv = core.Server()
     except Exception as e:
         err = f"The application could not start.\n{e}"
         print(err, file=sys.stderr)
         sys.exit(1)
-
-    view_task = None
 
     def route_change(e=None):
         nonlocal view_task
