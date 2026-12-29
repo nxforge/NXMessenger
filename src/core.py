@@ -12,6 +12,7 @@ from components.type import (
 )
 from components.code import pack_addr, unpack_addr
 from components.udp import Server, get_address, send
+from components.stun import send_stun_request, parse_stun_addr
 from components.data import (
     init,
     path,
@@ -49,6 +50,10 @@ __all__ = [
     "get_address",
     "send",
     "Server",
+
+    # --- STUN ---
+    "send_stun_request",
+    "parse_stun_addr",
 
     # --- Data ---
     "init",

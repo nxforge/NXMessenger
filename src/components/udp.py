@@ -2,33 +2,32 @@ import socket
 import time
 import os
 
-import stun
-
 from components.error import NXMCoreError
 from components.type import Address, Message, json2msg
 from components.data import save_msg, save_raw_msg
+from components.stun import send_stun_request, parse_stun_addr
 
 
 def get_address(sock, port=63323) -> list[Address]:
     addr_list = []
+    addr = None
+
+    sock.settimeout(5)
 
     try:
-        sock.settimeout(5)
-        _, nat = stun.get_nat_type(sock, "0.0.0.0", port, "stun.l.google.com", 19302)
-        external_ip = nat.get("ExternalIP")
-        external_port = nat.get("ExternalPort")
-        if external_ip and external_port:
-            addr_list.append(Address(external_ip, int(external_port)))
-    except Exception:
-        pass
+        send_stun_request(sock)
+        data, addr = sock.recvfrom(1024)
+        addr = parse_stun_addr(data)
+    except NXMCoreError, TimeoutError, OSError: pass
+    if type(addr) is Address:
+        addr_list.append(addr)
 
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as temp_sock:
             temp_sock.connect(("8.8.8.8", 80))
             local_ip = temp_sock.getsockname()[0]
             addr_list.append(Address(local_ip, port))
-    except Exception:
-        pass
+    except Exception: pass
 
     addr_list.append(Address("127.0.0.1", port))
 
